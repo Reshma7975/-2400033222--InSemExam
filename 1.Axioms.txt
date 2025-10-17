@@ -1,0 +1,39 @@
+import React, { useState } from "react";
+import axios from "axios";
+
+export default function App() {
+  const [city, setCity] = useState("");
+  const [weather, setWeather] = useState(null);
+  const API_KEY = "your_api_key_here";
+
+  const fetchWeather = async () => {
+    try {
+      const res = await axios.get(
+        https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY}
+      );
+      setWeather(res.data);
+    } catch {
+      alert("City not found!");
+    }
+  };
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <input
+        placeholder="Enter city"
+        value={city}
+        onChange={(e) => setCity(e.target.value)}
+      />
+      <button onClick={fetchWeather}>Get Weather</button>
+
+      {weather && (
+        <div style={{ marginTop: "20px" }}>
+          <h3>{weather.name}</h3>
+          <p>Temp: {weather.main.temp}°C</p>
+          <p>Humidity: {weather.main.humidity}%</p>
+          <p>Condition: {weather.weather[0].main}</p>
+        </div>
+      )}
+    </div>
+  );
+}
